@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es-CL">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscador de métricas | Sodimac Media</title>
+<style>
+:root{--red:#ce1925;--blue:#13549a;--ink:#152039;--muted:#526078;--line:#dce2ec;--yellow:#ffcf24}
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{width:min(1150px,calc(100% - 40px));margin:auto}
+header{background:white;border-top:5px solid var(--red)}header .wrap{display:flex;align-items:center;gap:16px;min-height:69px}
+.brand{display:flex;align-items:center;color:var(--red);font-size:25px;font-weight:900;line-height:1}.brand img{display:block;width:153px;height:auto}.brand img[hidden],.brand span[hidden]{display:none}
+.media{padding-left:16px;border-left:1px solid var(--line);font-weight:700}
+.hero{background:#143b6a;color:white;border-bottom:5px solid var(--yellow);padding:38px 0 35px}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.045em;margin:0 0 10px}.hero p{margin:0;color:#edf3ff;max-width:610px}
+main{padding:26px 0 42px}.controls{display:grid;grid-template-columns:2fr 1fr auto;align-items:end;gap:12px}label{display:block;font-size:.87rem;font-weight:750;margin-bottom:5px}input,select,button{font:inherit;min-height:46px;border:1px solid #aab6c9;border-radius:8px;padding:9px 12px;background:white;color:var(--ink)}input,select{width:100%}button{cursor:pointer;font-weight:700;color:#174878}button:hover{background:#eaf2ff}:focus-visible{outline:3px solid #246bc0;outline-offset:3px}
+.count{margin:17px 0 11px;color:var(--muted);font-size:.9rem}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.metric{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column}.metric h2{font-size:1.08rem;line-height:1.28;margin:9px 0 7px}.metric p{margin:0 0 13px;color:var(--muted);font-size:.92rem}.objective{margin-top:auto;border-top:1px solid var(--line);padding-top:10px;font-size:.86rem}.objective strong{display:block;color:#174878}.tags{display:flex;flex-wrap:wrap;gap:5px}.tag{background:#e8f1ff;color:#164575;border-radius:6px;padding:3px 7px;font-size:.73rem;font-weight:750}.tag[data-stage="B"]{background:#ffe8e9;color:#941925}.tag[data-stage="M"]{background:#fff2c4;color:#624b00}.tag[data-stage="R"],.tag[data-stage="A"]{background:#e3f5ea;color:#1d6041}.tag[data-stage="X"]{background:#eef0f6;color:#444c61}.empty{background:white;padding:25px;border:1px solid var(--line);border-radius:12px}.empty[hidden]{display:none}footer{border-top:1px solid var(--line);padding:15px 0;color:var(--muted);font-size:.83rem}footer a{color:#174878}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid,.controls{grid-template-columns:1fr}.controls button{justify-self:start}.wrap{width:calc(100% - 28px)}.hero{padding:27px 0}}
+</style>
+<header><div class="wrap"><div class="brand"><img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Logotipo_Sodimac.svg" alt="Sodimac" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>SODIMAC</span></div><span class="media">Media</span></div></header>
+<section class="hero"><div class="wrap"><h1>Buscador de métricas</h1><p>Encuentra qué mide cada indicador, qué objetivo permite evaluar y en qué etapa del funnel se utiliza.</p></div></section>
+<main class="wrap">
+<form class="controls" id="filters" role="search">
+<div><label for="query">Buscar métrica u objetivo</label><input type="search" id="query" placeholder="Ej. ROAS, recompra o tráfico en tienda" autocomplete="off"></div>
+<div><label for="stage">Etapa del funnel</label><select id="stage"><option value="">Todas las etapas</option><option value="T">Awareness</option><option value="M">Consideración</option><option value="B">Conversión</option><option value="R">Retención</option><option value="A">Recomendación</option><option value="X">Transversal</option></select></div>
+<button type="reset">Limpiar filtros</button>
+</form>
+<p class="count" id="count" role="status"></p><div class="grid" id="results"></div><div class="empty" id="empty" hidden>No hay métricas que coincidan. Prueba con otra palabra o cambia la etapa.</div>
+<noscript>Activa JavaScript en tu navegador para usar el buscador.</noscript>
+</main>
+<footer><div class="wrap">Proyecto de título · Magíster en Marketing UAI · <a href="https://commons.wikimedia.org/wiki/File:Logotipo_Sodimac.svg">Fuente del logotipo</a></div></footer>
+<script id="catalog" type="text/plain">
+Alcance (Reach)|T|Personas únicas expuestas a una campaña.|Ampliar la cobertura del público objetivo.
+Alcance efectivo (Effective Reach)|T|Proporción del público expuesto al menos las veces definidas como efectivas.|Lograr una exposición suficiente para reforzar el mensaje.
+Asociaciones de marca|M|Atributos e ideas que el consumidor vincula con una marca.|Evaluar si el posicionamiento deseado se instala.
+Awareness de marca|T|Proporción de personas que reconocen o recuerdan la marca.|Aumentar el conocimiento de marca.
+Bounce Rate (tasa de rebote)|M|Proporción de sesiones sin interacción según la definición de la plataforma.|Detectar fricciones o baja relevancia al llegar al sitio.
+Calidad percibida|M|Evaluación del consumidor sobre la calidad de la oferta.|Medir la percepción de calidad frente a alternativas.
+Canibalización|X|Proporción de ventas de un producto nuevo que desplaza ventas del portafolio propio.|Evaluar cuánto crecimiento nuevo aporta un lanzamiento.
+CES (Customer Effort Score)|BR|Esfuerzo que el cliente percibe al completar una acción.|Facilitar la compra o la atención posventa.
+Churn Rate|R|Proporción de clientes iniciales que se pierden en el período.|Reducir el abandono de clientes.
+CLV (Customer Lifetime Value)|RX|Valor económico esperado de un cliente durante su relación con la empresa.|Priorizar clientes y acciones que aporten valor a largo plazo.
+Coeficiente de contribución al beneficio|X|Participación de la marca o producto en el margen bruto de la sala.|Determinar qué productos aportan más al beneficio.
+Coeficiente de ocupación|X|Superficie ocupada por el producto sobre la superficie analizada.|Optimizar la asignación de espacio comercial.
+Compra en tienda, índice de|B|Compradores entre las personas que se detienen ante el lineal.|Convertir el interés frente a la exhibición en ventas.
+Consideración de marca|M|Proporción del público que incluye la marca entre sus alternativas.|Entrar en el conjunto de opciones evaluadas.
+Costo de adquisición (CAC)|B|Costo medio de incorporar un cliente nuevo.|Adquirir clientes eficientemente.
+Costo de retención (CRC)|R|Costo promedio de mantener clientes activos, según la base definida.|Fidelizar eficientemente.
+CPC (costo por clic)|M|Inversión publicitaria dividida por los clics.|Optimizar el costo del tráfico.
+CPM (costo por mil impresiones)|T|Costo de obtener mil impresiones.|Comparar el costo de exposición entre soportes.
+CPO (costo por pedido)|B|Inversión publicitaria dividida por los pedidos atribuibles.|Reducir el costo de generar pedidos.
+CSAT (Customer Satisfaction Score)|R|Proporción de personas encuestadas que declara satisfacción según un umbral.|Mejorar la experiencia del cliente.
+CTR (Click Through Rate)|M|Proporción de impresiones que genera un clic.|Evaluar si el anuncio despierta interés.
+Disponibilidad mental|TM|Facilidad con la que se recuerda la marca en una situación de compra.|Lograr que la marca se recuerde en el momento de necesidad.
+Distribución numérica|B|Proporción de puntos de venta donde está presente el producto.|Ampliar la disponibilidad física.
+Distribución ponderada (ACV)|B|Participación en las ventas del universo que representan las tiendas con presencia del producto.|Priorizar puntos de venta de mayor peso comercial.
+Eficacia publicitaria (SOM/SOV)|X|Participación de mercado dividida por participación publicitaria. Es una comparación descriptiva.|Evaluar la relación entre presencia publicitaria y posición competitiva.
+Elasticidad precio|BX|Cambio porcentual de la cantidad demandada por cada cambio porcentual en precio.|Anticipar la respuesta de la demanda a cambios de precio.
+Frecuencia de compra|R|Ocasiones de compra promedio por comprador.|Aumentar la recurrencia.
+Frecuencia efectiva|T|Número de exposiciones considerado necesario para el efecto comunicacional buscado.|Planificar la repetición adecuada del mensaje.
+Frecuencia publicitaria|T|Impresiones promedio por persona alcanzada.|Controlar repetición y saturación.
+GRP (Gross Rating Points)|T|Presión publicitaria sobre la población, calculada como alcance porcentual por frecuencia.|Dimensionar la intensidad de una campaña.
+Impresiones|T|Total de oportunidades de exposición a un anuncio, incluyendo exposiciones repetidas.|Medir el volumen de exposición.
+Índice de atracción|M|Proporción de quienes pasan por el lineal que se detienen.|Evaluar si una exhibición capta interés.
+Índice de circulación|T|Proporción de visitantes de la tienda que pasa por el lineal.|Evaluar el tráfico frente al soporte en tienda.
+Índice de sensibilidad|X|Contribución porcentual al beneficio dividida por la proporción de espacio ocupado.|Asignar espacio comercial según su contribución.
+Inventory Turns (rotación de inventario)|X|Veces que el inventario promedio rota en el período.|Mejorar el uso del capital en inventario.
+NPS (Net Promoter Score)|A|Porcentaje de promotores menos porcentaje de detractores.|Medir la disposición a recomendar la marca.
+Out-of-Stock (quiebre de stock)|B|Proporción de tiendas donde el producto está listado pero no disponible.|Reducir oportunidades de venta perdidas.
+Pageviews|M|Número de visualizaciones de páginas web.|Medir el consumo de contenidos o fichas de producto.
+Penetration Share|B|Proporción de compradores de la categoría que compra la marca.|Ganar compradores dentro de la categoría.
+Price Index|MB|Precio del producto dividido por el precio de referencia, con base 100.|Evaluar el posicionamiento relativo de precio.
+Repeat Rate (tasa de recompra)|R|Proporción de quienes probaron un producto que vuelve a comprarlo.|Evaluar la capacidad de generar recompra.
+ROAS|BX|Ingresos atribuidos a publicidad por cada peso invertido en pauta.|Evaluar el rendimiento de la pauta en ingresos.
+Share of Requirements (SOR)|R|Proporción de compras de la categoría que los compradores de la marca realizan en esa marca.|Capturar una mayor parte de las compras de clientes actuales.
+Share of Shelf|M|Proporción de frentes de exhibición de la categoría que ocupa la marca.|Ganar visibilidad en góndola.
+Share of Voice (SOV)|T|Participación de la marca en la actividad publicitaria de la categoría.|Evaluar la presencia publicitaria frente a competidores.
+Share of Wallet|R|Proporción del gasto de los clientes en la categoría que captura la marca.|Aumentar el gasto capturado por cliente.
+Tasa de abandono de carrito|B|Proporción de carritos iniciados que no terminan en una compra.|Reducir pérdidas durante el proceso de compra.
+Tasa de conversión (CVR)|B|Proporción de oportunidades elegibles que realiza la acción definida.|Generar compras, registros, cotizaciones o suscripciones.
+Tasa de retención|R|Proporción de clientes iniciales que sigue activa al final del período.|Conservar la cartera actual.
+Trial Rate (tasa de prueba)|B|Proporción del público objetivo que prueba el producto por primera vez.|Impulsar la prueba inicial.
+TRP (Target Rating Points)|T|Presión publicitaria calculada sobre el público objetivo específico.|Concentrar la exposición en la audiencia relevante.
+Usage Index|BR|Consumo medio de la categoría entre compradores de la marca comparado con el promedio de la categoría.|Identificar si la marca atrae compradores intensivos.
+Visitantes únicos (Visitors)|M|Usuarios distintos que llegan al sitio en un período.|Evaluar cuántas personas distintas atrae el canal digital.
+Visitas (sesiones)|M|Número de sesiones registradas en el sitio.|Medir el tráfico que llega al canal digital.
+WTP (disposición a pagar)|MB|Precio máximo que el consumidor está dispuesto a pagar.|Evaluar cuánto valor puede capturar la oferta.
+Baseline (línea base)|X|Ventas estimadas en ausencia de la acción promocional o publicitaria.|Establecer la referencia para medir incrementalidad.
+BDI (Brand Development Index)|X|Desarrollo de una marca en un segmento comparado con el promedio, con base 100.|Priorizar mercados según la fortaleza de la marca.
+Brand Equity (valor de marca)|X|Valor diferencial que aporta el nombre de la marca a la oferta.|Evaluar la fortaleza estratégica de la marca.
+CDI (Category Development Index)|X|Desarrollo de una categoría en un segmento comparado con el promedio, con base 100.|Priorizar mercados según el desarrollo de la categoría.
+EBIT (resultado operativo)|X|Resultado de la operación antes de intereses e impuestos.|Evaluar la rentabilidad operativa.
+Gross Margin (margen bruto)|X|Ventas netas menos costo de ventas. Puede expresarse en pesos o porcentaje.|Evaluar cuánto valor queda tras los costos directos.
+Índice Herfindahl (HHI)|X|Suma de los cuadrados de las participaciones de mercado de las empresas.|Medir la concentración de una industria.
+Market Share|X|Proporción de las ventas del mercado que corresponde a la marca, en valor o volumen.|Ganar participación competitiva.
+Punto de equilibrio (Break Even)|X|Nivel de ventas en que la contribución cubre los costos fijos.|Identificar el mínimo de ventas para cubrir costos.
+ROI|X|Beneficio neto de la inversión en relación con su costo.|Evaluar si la inversión genera rentabilidad.
+ROI promocional|X|Beneficio incremental neto de la promoción dividido por el costo promocional.|Evaluar si una promoción crea valor económico.
+Sell-out|B|Ventas del retailer al consumidor final.|Medir las ventas efectivas al comprador final.
+Uplift|BX|Variación porcentual de ventas observadas respecto de una línea base, en unidades o valor.|Estimar el aumento de ventas asociado a una acción.
+CPL (costo por lead)|B|Inversión de campaña por cada lead generado.|Evaluar el costo de captar interesados o solicitudes.
+iROAS (ROAS incremental)|BX|Ingresos incrementales atribuibles a la campaña divididos por el gasto en pauta.|Medir los ingresos adicionales generados por la inversión.
+</script>
+<script>
+const names={T:'Awareness',M:'Consideración',B:'Conversión',R:'Retención',A:'Recomendación',X:'Transversal'};
+const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const rows = document.querySelector('#catalog').textContent.trim().split('\n').map(line => {
+  const [name, stages, description, objective] = line.split('|');
+  return {name, stages, description, objective, index: normalize([name, description, objective, ...Array.from(stages, stage => names[stage])].join(' '))};
+}).sort((first, second) => first.name.localeCompare(second.name, 'es'));
+const form = document.querySelector('#filters');
+const query = document.querySelector('#query');
+const stage = document.querySelector('#stage');
+const results = document.querySelector('#results');
+const count = document.querySelector('#count');
+const empty = document.querySelector('#empty');
+function element(tag, content, className) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  node.textContent = content;
+  return node;
+}
+function render() {
+  const terms = normalize(query.value).trim().split(/\s+/).filter(Boolean);
+  const matches = rows.filter(row => (!stage.value || row.stages.includes(stage.value)) && terms.every(term => row.index.includes(term)));
+  results.replaceChildren();
+  for (const row of matches) {
+    const card = element('article', '', 'metric');
+    const tags = element('div', '', 'tags');
+    for (const key of row.stages) {
+      const tag = element('span', names[key], 'tag');
+      tag.dataset.stage = key;
+      tags.append(tag);
+    }
+    const objective = element('div', '', 'objective');
+    objective.append(element('strong', 'Objetivo empresarial'), document.createTextNode(row.objective));
+    card.append(tags, element('h2', row.name), element('p', row.description), objective);
+    results.append(card);
+  }
+  count.textContent = matches.length + ' de ' + rows.length + ' métricas';
+  empty.hidden = matches.length > 0;
+}
+query.addEventListener('input', render);
+stage.addEventListener('change', render);
+form.addEventListener('submit', event => event.preventDefault());
+form.addEventListener('reset', () => requestAnimationFrame(render));
+render();
+</script>
+</html>
