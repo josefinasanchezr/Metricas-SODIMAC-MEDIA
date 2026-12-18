@@ -7,16 +7,12 @@
 :root{--red:#ce1925;--blue:#13549a;--ink:#152039;--muted:#526078;--line:#dce2ec;--yellow:#ffcf24}
 *{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 .wrap{width:min(1150px,calc(100% - 40px));margin:auto}
-header{background:white;border-top:5px solid var(--red)}header .wrap{display:flex;align-items:center;gap:16px;min-height:69px}
-.brand{display:flex;align-items:center;color:var(--red);font-size:25px;font-weight:900;line-height:1}.brand img{display:block;width:153px;height:auto}.brand img[hidden],.brand span[hidden]{display:none}
-.media{padding-left:16px;border-left:1px solid var(--line);font-weight:700}
 .hero{background:#143b6a;color:white;border-bottom:5px solid var(--yellow);padding:38px 0 35px}
 h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;letter-spacing:-.045em;margin:0 0 10px}.hero p{margin:0;color:#edf3ff;max-width:610px}
 main{padding:26px 0 42px}.controls{display:grid;grid-template-columns:2fr 1fr auto;align-items:end;gap:12px}label{display:block;font-size:.87rem;font-weight:750;margin-bottom:5px}input,select,button{font:inherit;min-height:46px;border:1px solid #aab6c9;border-radius:8px;padding:9px 12px;background:white;color:var(--ink)}input,select{width:100%}button{cursor:pointer;font-weight:700;color:#174878}button:hover{background:#eaf2ff}:focus-visible{outline:3px solid #246bc0;outline-offset:3px}
 .count{margin:17px 0 11px;color:var(--muted);font-size:.9rem}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.metric{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column}.metric h2{font-size:1.08rem;line-height:1.28;margin:9px 0 7px}.metric p{margin:0 0 13px;color:var(--muted);font-size:.92rem}.objective{margin-top:auto;border-top:1px solid var(--line);padding-top:10px;font-size:.86rem}.objective strong{display:block;color:#174878}.tags{display:flex;flex-wrap:wrap;gap:5px}.tag{background:#e8f1ff;color:#164575;border-radius:6px;padding:3px 7px;font-size:.73rem;font-weight:750}.tag[data-stage="B"]{background:#ffe8e9;color:#941925}.tag[data-stage="M"]{background:#fff2c4;color:#624b00}.tag[data-stage="R"],.tag[data-stage="A"]{background:#e3f5ea;color:#1d6041}.tag[data-stage="X"]{background:#eef0f6;color:#444c61}.empty{background:white;padding:25px;border:1px solid var(--line);border-radius:12px}.empty[hidden]{display:none}footer{border-top:1px solid var(--line);padding:15px 0;color:var(--muted);font-size:.83rem}footer a{color:#174878}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid,.controls{grid-template-columns:1fr}.controls button{justify-self:start}.wrap{width:calc(100% - 28px)}.hero{padding:27px 0}}
 </style>
-<header><div class="wrap"><div class="brand"><img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Logotipo_Sodimac.svg" alt="Sodimac" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>SODIMAC</span></div><span class="media">Media</span></div></header>
 <section class="hero"><div class="wrap"><h1>Buscador de métricas</h1><p>Encuentra qué mide cada indicador, qué objetivo permite evaluar y en qué etapa del funnel se utiliza.</p></div></section>
 <main class="wrap">
 <form class="controls" id="filters" role="search">
@@ -27,7 +23,7 @@ main{padding:26px 0 42px}.controls{display:grid;grid-template-columns:2fr 1fr au
 <p class="count" id="count" role="status"></p><div class="grid" id="results"></div><div class="empty" id="empty" hidden>No hay métricas que coincidan. Prueba con otra palabra o cambia la etapa.</div>
 <noscript>Activa JavaScript en tu navegador para usar el buscador.</noscript>
 </main>
-<footer><div class="wrap">Proyecto de título · Magíster en Marketing UAI · <a href="https://commons.wikimedia.org/wiki/File:Logotipo_Sodimac.svg">Fuente del logotipo</a></div></footer>
+<footer><div class="wrap">Proyecto de título · Magíster en Marketing UAI</div></footer>
 <script id="catalog" type="text/plain">
 Alcance (Reach)|T|Personas únicas expuestas a una campaña.|Ampliar la cobertura del público objetivo.
 Alcance efectivo (Effective Reach)|T|Proporción del público expuesto al menos las veces definidas como efectivas.|Lograr una exposición suficiente para reforzar el mensaje.
